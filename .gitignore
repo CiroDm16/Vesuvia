@@ -1,0 +1,55 @@
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ==========================================
+# Xcode (Build e Cache)
+# ==========================================
+# Cartelle di build
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Archivi e pacchetti generati
+*.xcarchive
+*.xcuserstate
+
+# Dipendenze (se in futuro userai SPM, CocoaPods o Carthage)
+.build/
+.swiftpm/
+Pods/
+Carthage/Build/
+
+# ==========================================
+# Xcode (Impostazioni Utente)
+# ==========================================
+# Non vogliamo condividere i breakpoint, le tab aperte o i layout del tuo Xcode
+xcuserdata/
+*.xcuserdatad/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# ==========================================
+# Ambiente e Segreti
+# ==========================================
+# Se in futuro dovessi usare file .env per API key o configurazioni locali
+.env
+.env.local
+*.secrets
+
+# Eventuali log generati dall'app durante il debug
+*.log

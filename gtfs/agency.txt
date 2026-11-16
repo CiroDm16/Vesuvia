@@ -1,0 +1,3 @@
+"agency_id","agency_name","agency_url","agency_timezone","agency_lang","agency_phone"
+"NA0004","Eav srl - Divisione Ferrovia","https://www.eavsrl.it/","Europe/Rome","IT","+39800211388"
+"EAVO","Eav srl - Divisione Autolinea","https://www.eavsrl.it/web/","Europe/Rome","it","+39"
