@@ -1,0 +1,47 @@
+name: Build Unsigned IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and archive the app (unsigned)
+        run: |
+          xcodebuild archive \
+            -project Vesuvia.xcodeproj \
+            -scheme "Vesuvia" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package the .app into an unsigned .ipa
+        run: |
+          # Crea la struttura della cartella Payload richiesta da un file .ipa
+          mkdir -p Payload
+          
+          # Copia il file .app dall'archivio nella cartella Payload
+          cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/"*.app Payload/
+          
+          # Crea lo zip con estensione .ipa
+          zip -r App.ipa Payload
+          
+          # Sposta l'IPA nella directory di lavoro per il passo successivo
+          mv App.ipa "$GITHUB_WORKSPACE/"
+
+      - name: Upload the unsigned .ipa as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: ${{ github.workspace }}/App.ipa
