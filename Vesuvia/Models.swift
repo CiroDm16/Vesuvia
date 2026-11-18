@@ -17,7 +17,7 @@ struct CalendarService {
     let serviceId: String
     let startDate: String
     let endDate: String
-    let days: [Bool]   // [dom, lun, mar, mer, gio, ven, sab]
+    let days: [Bool]
 }
 
 struct CalendarDate {
@@ -42,10 +42,34 @@ struct Trip {
     let stopTimes: [StopTime]
 }
 
+struct LegStop: Identifiable {
+    let id: String        // "stopId_index"
+    let stopId: String
+    let stopName: String
+    let arrival: String
+    let departure: String
+}
+
+// una tratta (una corsa). Un viaggio diretto ha 1 leg,
+// un viaggio con cambio ne ha 2.
+struct TripLeg: Identifiable {
+    let id: String        // tripId
+    let headsign: String
+    let fromStop: Stop
+    let toStop: Stop
+    let departureTime: String
+    let arrivalTime: String
+    let stops: [LegStop]
+}
+
 struct DepartureResult: Identifiable {
-    let id: String          // tripId (univoco per corsa)
+    let id: String
     let departureTime: String
     let arrivalTime: String
     let departureMinutes: Int
     let headsign: String
+    let legs: [TripLeg]
+
+    var isTransfer: Bool { legs.count > 1 }
+    var transferCount: Int { max(0, legs.count - 1) }
 }
