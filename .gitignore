@@ -1,0 +1,58 @@
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ==========================================
+# Xcode (Build e Cache)
+# ==========================================
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+
+# ==========================================
+# Xcode (Impostazioni Utente e Dati Personali)
+# ==========================================
+xcuserdata/
+*.xcuserdatad/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Ignora i dati utente DENTRO il progetto, ma salva il progetto stesso
+Vesuvia.xcodeproj/project.xcworkspace/xcuserdata/
+Vesuvia.xcodeproj/xcuserdata/
+
+# ==========================================
+# Dipendenze (Swift Package Manager, CocoaPods, Carthage)
+# ==========================================
+.build/
+.swiftpm/
+Pods/
+Carthage/Build/
+
+# ==========================================
+# Ambiente e Segreti
+# ==========================================
+.env
+.env.local
+*.secrets
+
+# Log
+*.log
