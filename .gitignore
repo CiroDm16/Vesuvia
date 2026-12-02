@@ -21,16 +21,16 @@ DerivedData/
 *.xccheckout
 *.moved-aside
 
-# Dipendenze (Swift Package Manager, CocoaPods, Carthage)
-.build/
-.swiftpm/
-Pods/
-Carthage/Build/
+# ==========================================
+# Xcode (File di Progetto)
+# ==========================================
+# Ignora completamente il file di progetto Xcode
+*.xcodeproj
+*.xcworkspace
 
 # ==========================================
 # Xcode (Impostazioni Utente e Dati Personali)
 # ==========================================
-# Contiene breakpoint, tab aperte, layout dell'interfaccia
 xcuserdata/
 *.xcuserdatad/
 *.pbxuser
@@ -41,6 +41,14 @@ xcuserdata/
 !default.mode2v3
 *.perspectivev3
 !default.perspectivev3
+
+# ==========================================
+# Dipendenze (Swift Package Manager, CocoaPods, Carthage)
+# ==========================================
+.build/
+.swiftpm/
+Pods/
+Carthage/Build/
 
 # ==========================================
 # Ambiente e Segreti
