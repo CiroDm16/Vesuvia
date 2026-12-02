@@ -10,7 +10,7 @@ Puoi scaricare l'app direttamente dalla pagina **[Releases](https://github.com/C
 
 ## Installazione
 
-- usa il tuo metodo di sideloading preferito (AltStore/SideStore)
+- Usa il tuo metodo di sideloading preferito (AltStore/SideStore)
 
 ## Funzionalità
 
