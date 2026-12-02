@@ -22,13 +22,6 @@ DerivedData/
 *.moved-aside
 
 # ==========================================
-# Xcode (File di Progetto)
-# ==========================================
-# Ignora completamente il file di progetto Xcode
-*.xcodeproj
-*.xcworkspace
-
-# ==========================================
 # Xcode (Impostazioni Utente e Dati Personali)
 # ==========================================
 xcuserdata/
@@ -41,6 +34,10 @@ xcuserdata/
 !default.mode2v3
 *.perspectivev3
 !default.perspectivev3
+
+# Ignora i dati utente DENTRO il progetto, ma salva il progetto stesso
+Vesuvia.xcodeproj/project.xcworkspace/xcuserdata/
+Vesuvia.xcodeproj/xcuserdata/
 
 # ==========================================
 # Dipendenze (Swift Package Manager, CocoaPods, Carthage)
