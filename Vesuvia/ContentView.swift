@@ -4,6 +4,7 @@ enum PickType: Identifiable { case from, to; var id: Self { self } }
 
 struct ContentView: View {
     @Environment(\.colorScheme) private var scheme
+    @Environment(FavoritesManager.self) private var favManager
 
     @State private var fromStop: Stop?
     @State private var toStop: Stop?
@@ -27,8 +28,36 @@ struct ContentView: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        SearchForm(fromStop: $fromStop, toStop: $toStop,
-                                   date: $date, time: $time) { pickType = $0 }
+                        if !favManager.favorites.isEmpty && !loading {
+                            FavoritesRow(
+                                favorites: favManager.favorites,
+                                onSelect: { fav in
+                                    hapticTrigger &+= 1
+                                    fromStop = fav.from
+                                    toStop   = fav.to
+                                    cerca()
+                                },
+                                onDelete: { fav in
+                                    withAnimation(.bouncy) {
+                                        favManager.remove(fav)
+                                    }
+                                }
+                            )
+                        }
+
+                        SearchForm(
+                            fromStop: $fromStop,
+                            toStop: $toStop,
+                            date: $date,
+                            time: $time,
+                            onPick: { pickType = $0 },
+                            isFavorite: favManager.contains(from: fromStop, to: toStop),
+                            onToggleFavorite: {
+                                withAnimation(.bouncy) {
+                                    favManager.toggle(from: fromStop, to: toStop)
+                                }
+                            }
+                        )
 
                         Button { cerca() } label: {
                             Label("Cerca", systemImage: "magnifyingglass")
@@ -145,12 +174,63 @@ struct ContentView: View {
 
 // MARK: - Componenti
 
+struct FavoritesRow: View {
+    let favorites: [FavoriteRoute]
+    let onSelect: (FavoriteRoute) -> Void
+    let onDelete: (FavoriteRoute) -> Void
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 10) {
+                ForEach(favorites) { fav in
+                    Button {
+                        onSelect(fav)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "star.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.yellow)
+                            Text(fav.fromName).lineLimit(1)
+                            Image(systemName: "arrow.right")
+                                .font(.caption2)
+                                .foregroundStyle(.red)
+                            Text(fav.toName).lineLimit(1)
+                        }
+                        .font(.subheadline)
+                        .padding(.horizontal, 14).padding(.vertical, 10)
+                    }
+                    .buttonStyle(.glass)
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            onDelete(fav)
+                        } label: {
+                            Label("Rimuovi dai preferiti", systemImage: "trash")
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 2)
+            .padding(.vertical, 2)
+        }
+        .scrollClipDisabled()
+    }
+}
+
 struct SearchForm: View {
     @Binding var fromStop: Stop?
     @Binding var toStop: Stop?
     @Binding var date: Date
     @Binding var time: Date
     let onPick: (PickType) -> Void
+    let isFavorite: Bool
+    let onToggleFavorite: () -> Void
+
+    @State private var favHaptic = 0
+
+    private var canFavorite: Bool {
+        guard let f = fromStop, let t = toStop else { return false }
+        return f.id != t.id
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -166,8 +246,26 @@ struct SearchForm: View {
                     .datePickerStyle(.compact).labelsHidden().padding(10)
                 DatePicker("Ora", selection: $time, displayedComponents: .hourAndMinute)
                     .datePickerStyle(.compact).labelsHidden().padding(10)
+                
+                Spacer(minLength: 4)
+                
+                if canFavorite {
+                    Button {
+                        favHaptic &+= 1
+                        onToggleFavorite()
+                    } label: {
+                        Image(systemName: isFavorite ? "star.fill" : "star")
+                            .font(.title3)
+                            .foregroundStyle(isFavorite ? Color.yellow : Color.primary)
+                            .contentTransition(.symbolEffect(.replace))
+                            .padding(10)
+                    }
+                    .buttonStyle(.glass)
+                    .accessibilityLabel(isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti")
+                }
             }
         }
+        .sensoryFeedback(.selection, trigger: favHaptic)
     }
 }
 
@@ -448,7 +546,7 @@ struct TripDetailView: View {
     }
 }
 
-// MARK: - Quick Search (invariato)
+// MARK: - Quick Search
 
 struct QuickSearchSheet: View {
     @Binding var fromStop: Stop?
@@ -458,6 +556,7 @@ struct QuickSearchSheet: View {
     let stops: [Stop]
     let onSearch: () -> Void
 
+    @Environment(FavoritesManager.self) private var favManager
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     @State private var pickType: PickType?
@@ -469,8 +568,35 @@ struct QuickSearchSheet: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        SearchForm(fromStop: $fromStop, toStop: $toStop,
-                                   date: $date, time: $time) { pickType = $0 }
+                        if !favManager.favorites.isEmpty {
+                            FavoritesRow(
+                                favorites: favManager.favorites,
+                                onSelect: { fav in
+                                    fromStop = fav.from
+                                    toStop   = fav.to
+                                    dismiss()
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onSearch() }
+                                },
+                                onDelete: { fav in
+                                    withAnimation(.bouncy) { favManager.remove(fav) }
+                                }
+                            )
+                        }
+
+                        SearchForm(
+                            fromStop: $fromStop,
+                            toStop: $toStop,
+                            date: $date,
+                            time: $time,
+                            onPick: { pickType = $0 },
+                            isFavorite: favManager.contains(from: fromStop, to: toStop),
+                            onToggleFavorite: {
+                                withAnimation(.bouncy) {
+                                    favManager.toggle(from: fromStop, to: toStop)
+                                }
+                            }
+                        )
+                        
                         Button {
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { onSearch() }
