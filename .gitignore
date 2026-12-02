@@ -10,28 +10,20 @@ Icon?
 # ==========================================
 # Xcode (Build e Cache)
 # ==========================================
-# Cartelle di build
 build/
 DerivedData/
 *.hmap
 *.ipa
 *.dSYM.zip
 *.dSYM
-
-# Archivi e pacchetti generati
 *.xcarchive
 *.xcuserstate
-
-# Dipendenze (se in futuro userai SPM, CocoaPods o Carthage)
-.build/
-.swiftpm/
-Pods/
-Carthage/Build/
+*.xccheckout
+*.moved-aside
 
 # ==========================================
-# Xcode (Impostazioni Utente)
+# Xcode (Impostazioni Utente e Dati Personali)
 # ==========================================
-# Non vogliamo condividere i breakpoint, le tab aperte o i layout del tuo Xcode
 xcuserdata/
 *.xcuserdatad/
 *.pbxuser
@@ -43,13 +35,24 @@ xcuserdata/
 *.perspectivev3
 !default.perspectivev3
 
+# Ignora i dati utente DENTRO il progetto, ma salva il progetto stesso
+Vesuvia.xcodeproj/project.xcworkspace/xcuserdata/
+Vesuvia.xcodeproj/xcuserdata/
+
+# ==========================================
+# Dipendenze (Swift Package Manager, CocoaPods, Carthage)
+# ==========================================
+.build/
+.swiftpm/
+Pods/
+Carthage/Build/
+
 # ==========================================
 # Ambiente e Segreti
 # ==========================================
-# Se in futuro dovessi usare file .env per API key o configurazioni locali
 .env
 .env.local
 *.secrets
 
-# Eventuali log generati dall'app durante il debug
+# Log
 *.log
