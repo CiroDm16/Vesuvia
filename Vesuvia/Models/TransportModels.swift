@@ -5,7 +5,7 @@ struct Stop: Identifiable, Hashable {
     let name: String
 }
 
-struct Route {
+struct Route: Hashable {
     let id: String
     let agencyId: String
     let shortName: String
@@ -13,20 +13,20 @@ struct Route {
     let type: Int
 }
 
-struct CalendarService {
+struct CalendarService: Hashable {
     let serviceId: String
     let startDate: String
     let endDate: String
     let days: [Bool]
 }
 
-struct CalendarDate {
+struct CalendarDate: Hashable {
     let serviceId: String
     let date: String
     let exceptionType: Int
 }
 
-struct StopTime {
+struct StopTime: Hashable {
     let tripId: String
     let stopId: String
     let arrival: String
@@ -34,7 +34,7 @@ struct StopTime {
     let stopSequence: Int
 }
 
-struct Trip {
+struct Trip: Hashable {
     let id: String
     let routeId: String
     let serviceId: String
@@ -42,18 +42,17 @@ struct Trip {
     let stopTimes: [StopTime]
 }
 
-struct LegStop: Identifiable {
-    let id: String        // "stopId_index"
+struct LegStop: Identifiable, Hashable {
+    let id: String
     let stopId: String
     let stopName: String
     let arrival: String
     let departure: String
 }
 
-// una tratta (una corsa). Un viaggio diretto ha 1 leg,
-// un viaggio con cambio ne ha 2.
-struct TripLeg: Identifiable {
-    let id: String        // tripId
+/// Una singola tratta (una corsa). Un viaggio diretto ha 1 leg, uno con cambio ne ha 2.
+struct TripLeg: Identifiable, Hashable {
+    let id: String
     let headsign: String
     let fromStop: Stop
     let toStop: Stop
@@ -62,7 +61,7 @@ struct TripLeg: Identifiable {
     let stops: [LegStop]
 }
 
-struct DepartureResult: Identifiable {
+struct DepartureResult: Identifiable, Hashable {
     let id: String
     let departureTime: String
     let arrivalTime: String
@@ -72,4 +71,17 @@ struct DepartureResult: Identifiable {
 
     var isTransfer: Bool { legs.count > 1 }
     var transferCount: Int { max(0, legs.count - 1) }
+
+    var displayHeadsign: String {
+        if let first = legs.first?.headsign, !first.isEmpty {
+            return first
+        }
+        return headsign.isEmpty ? "Circumvesuviana" : headsign
+    }
+
+    var transferLabel: String {
+        let count = transferCount
+        let stopName = legs.first?.toStop.name ?? ""
+        return count == 1 ? "1 cambio a \(stopName)" : "\(count) cambi · primo a \(stopName)"
+    }
 }
