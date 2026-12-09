@@ -107,7 +107,6 @@ struct ContentView: View {
                             .frame(width: 40, height: 34)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
-                            .glassEffect(in: .capsule)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Vesuvia")
