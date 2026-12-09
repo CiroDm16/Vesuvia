@@ -74,12 +74,12 @@ final class SearchViewModel {
 
     func search() {
         guard let from = fromStop, let to = toStop else {
-            errorMessage = "Seleziona fermata di partenza e arrivo."
+            errorMessage = String(localized: "Seleziona fermata di partenza e arrivo.")
             return
         }
 
         guard from.id != to.id else {
-            errorMessage = "Sei già a destinazione. :)"
+            errorMessage = String(localized: "Sei già a destinazione. :)")
             results = []
             return
         }

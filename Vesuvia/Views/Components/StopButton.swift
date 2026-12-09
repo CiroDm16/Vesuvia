@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct StopButton: View {
-    let title: String
+    let title: LocalizedStringKey
     let stop: Stop?
     let action: () -> Void
 
@@ -9,7 +9,7 @@ struct StopButton: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.caption).foregroundStyle(.secondary)
-                Text(stop?.name ?? "Seleziona…")
+                Text(stop?.name ?? String(localized: "Seleziona…"))
                     .font(.body).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }

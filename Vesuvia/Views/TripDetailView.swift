@@ -82,7 +82,7 @@ struct TripDetailView: View {
         .glassEffect(in: .rect(cornerRadius: 28))
     }
 
-    private func timeBlock(label: String, time: String, trailing: Bool = false) -> some View {
+    private func timeBlock(label: LocalizedStringKey, time: String, trailing: Bool = false) -> some View {
         VStack(alignment: trailing ? .trailing : .leading, spacing: 4) {
             Text(label).font(.caption).foregroundStyle(.secondary)
             Text(String(time.prefix(5)))

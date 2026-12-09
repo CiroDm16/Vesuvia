@@ -82,6 +82,10 @@ struct DepartureResult: Identifiable, Hashable {
     var transferLabel: String {
         let count = transferCount
         let stopName = legs.first?.toStop.name ?? ""
-        return count == 1 ? "1 cambio a \(stopName)" : "\(count) cambi · primo a \(stopName)"
+        if count == 1 {
+            return String(localized: "1 cambio a \(stopName)")
+        } else {
+            return String(localized: "\(count) cambi · primo a \(stopName)")
+        }
     }
 }

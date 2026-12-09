@@ -91,7 +91,27 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle("Vesuvia")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        hapticTrigger &+= 1
+                        withAnimation(.easeInOut) {
+                            viewModel.errorMessage = nil
+                            viewModel.results = []
+                        }
+                    } label: {
+                        Image("treno")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 40, height: 34)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Vesuvia")
+                }
+            }
             .tint(.red)
             .sensoryFeedback(.impact(weight: .medium), trigger: hapticTrigger)
             .sheet(item: $pickType) { type in
